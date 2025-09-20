@@ -19,6 +19,10 @@ document.addEventListener('DOMContentLoaded', function() {
       // Get the current active tab
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
       
+      if (!tab) {
+        throw new Error('No active tab found');
+      }
+      
       // Send message to content script to analyze the page
       const response = await chrome.tabs.sendMessage(tab.id, { action: 'analyzePage' });
       

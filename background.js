@@ -19,10 +19,10 @@ chrome.runtime.onInstalled.addListener((details) => {
     }
   });
   
-  // Show welcome notification
-  if (details.reason === 'install') {
-    showWelcomeNotification();
-  }
+  // Welcome notification removed for Manifest V3 compatibility
+  // if (details.reason === 'install') {
+  //   showWelcomeNotification();
+  // }
 });
 
 // Handle extension startup
